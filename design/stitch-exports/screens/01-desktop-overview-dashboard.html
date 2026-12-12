@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberSentinel AI — SOC Command / Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#dbe1ff",
+            "background": "#0e131f",
+            "surface-dim": "#0e131f",
+            "outline-variant": "#3d494c",
+            "tertiary-container": "#00b7cf",
+            "on-secondary-container": "#cdd7ff",
+            "on-primary-fixed-variant": "#004e5c",
+            "inverse-on-surface": "#2b303d",
+            "error": "#ffb4ab",
+            "on-surface": "#dee2f3",
+            "surface-container": "#1a202b",
+            "primary-fixed": "#acedff",
+            "error-container": "#93000a",
+            "on-surface-variant": "#bcc9cd",
+            "outline": "#869397",
+            "surface-container-highest": "#2f3541",
+            "on-secondary-fixed-variant": "#003ea8",
+            "surface-container-low": "#161c27",
+            "on-tertiary-fixed": "#001f25",
+            "on-secondary": "#002a78",
+            "secondary-fixed-dim": "#b4c5ff",
+            "on-primary-container": "#00424f",
+            "surface-container-high": "#252a36",
+            "primary-container": "#06b6d4",
+            "tertiary-fixed-dim": "#2fd9f4",
+            "primary-fixed-dim": "#4cd7f6",
+            "surface-tint": "#4cd7f6",
+            "surface-variant": "#2f3541",
+            "on-tertiary-container": "#00434d",
+            "inverse-primary": "#00687a",
+            "tertiary": "#2fd9f4",
+            "on-background": "#dee2f3",
+            "secondary-container": "#0053db",
+            "on-primary-fixed": "#001f26",
+            "inverse-surface": "#dee2f3",
+            "secondary": "#b4c5ff",
+            "primary": "#4cd7f6",
+            "surface-bright": "#343946",
+            "on-primary": "#003640",
+            "on-secondary-fixed": "#00174b",
+            "on-tertiary": "#00363e",
+            "surface": "#0e131f",
+            "on-error": "#690005",
+            "tertiary-fixed": "#a2eeff",
+            "surface-container-lowest": "#090e19",
+            "on-tertiary-fixed-variant": "#004e5a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Space Grotesk"
+            ],
+            "display": [
+              "Space Grotesk"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans"
+            ],
+            "mono": [
+              "JetBrains Mono",
+              "monospace"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252a36;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d494c;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<div class="flex h-screen w-screen overflow-hidden">
+<!-- Left Sidebar -->
+<aside class="bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant flex flex-col justify-between h-screen w-[248px] py-4 px-3 shrink-0 transition-all duration-200 z-20" id="sidebar">
+<div class="flex flex-col gap-5 overflow-y-auto">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">radar</span>
+</div>
+<span class="sidebar-text text-lg font-headline font-bold text-on-surface dark:text-on-surface tracking-tight truncate">CyberSentinel AI</span>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shrink-0" id="collapseBtn" title="Collapse Sidebar">
+<span class="material-symbols-outlined" style="font-size: 18px;">dock_to_right</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<div class="sidebar-text px-3 pb-1 text-[11px] font-label uppercase tracking-wider text-outline">Command</div>
+<a class="flex items-center gap-3 py-2 rounded-r text-sm text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 bg-primary-container/10 hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">dashboard</span>
+<span class="sidebar-text truncate">Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">add_circle</span>
+<span class="sidebar-text truncate">New Investigation</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">hub</span>
+<span class="sidebar-text truncate">Active Pipeline</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">manage_search</span>
+<span class="sidebar-text truncate">Investigations</span>
+</a>
+<div class="sidebar-text px-3 pt-3 pb-1 text-[11px] font-label uppercase tracking-wider text-outline">Intelligence</div>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">account_tree</span>
+<span class="sidebar-text truncate">Evidence Correlation</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">gpp_maybe</span>
+<span class="sidebar-text truncate">Risk Assessment</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">description</span>
+<span class="sidebar-text truncate">Intelligence Reports</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">rss_feed</span>
+<span class="sidebar-text truncate">Threat Feeds</span>
+</a>
+<div class="sidebar-text px-3 pt-3 pb-1 text-[11px] font-label uppercase tracking-wider text-outline">System</div>
+<a class="flex items-center gap-3 py-2 rounded text-sm text-on-surface-variant dark:text-on-surface-variant font-medium pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150" href="#">
+<span class="material-symbols-outlined shrink-0">settings</span>
+<span class="sidebar-text truncate">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Status Card -->
+<div class="sidebar-text mt-4 p-3 rounded-lg bg-surface-container border border-outline-variant/60">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0"></span>
+<span class="text-[11px] font-label font-semibold tracking-wider text-primary uppercase">System Nominal</span>
+</div>
+<p class="text-[11px] font-mono text-on-surface-variant leading-tight">AUTONOMOUS ENGINE ONLINE 99.98%</p>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden bg-surface-container-lowest">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant flex items-center justify-between w-full h-[60px] px-6 shrink-0">
+<!-- Left: Breadcrumb & Search -->
+<div class="flex items-center gap-6 min-w-0">
+<div class="flex items-center gap-2 text-sm whitespace-nowrap">
+<span class="text-on-surface-variant font-medium">SOC Command</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-headline font-semibold">Overview</span>
+</div>
+<div class="relative hidden lg:flex items-center w-80">
+<span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none" style="font-size: 16px;">search</span>
+<input class="w-full h-9 pl-9 pr-12 rounded bg-surface-container border border-outline-variant/70 text-xs text-on-surface placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search CVE, domain, IP, hash..." type="text"/>
+<kbd class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-mono text-on-surface-variant bg-surface-container-high border border-outline-variant rounded">⌘K</kbd>
+</div>
+</div>
+<!-- Right: Telemetry, Primary CTA, Notifications, Profile -->
+<div class="flex items-center gap-4 shrink-0">
+<div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary/35">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] font-label font-semibold tracking-wider text-primary">AUTONOMOUS ENGINE ACTIVE</span>
+</div>
+<button class="h-9 px-3.5 rounded bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-[0.98]">
+<span>+ New Investigation</span>
+</button>
+<button aria-label="Notifications" class="relative p-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error-container text-on-error-container text-[10px] font-mono font-bold flex items-center justify-center border border-error/50">4</span>
+</button>
+<div class="h-6 w-px bg-outline-variant/60"></div>
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-xs font-headline font-bold text-primary">EV</div>
+<div class="hidden sm:flex flex-col">
+<span class="text-xs font-medium text-on-surface leading-tight">Elena Vance • SOC Lead</span>
+<span class="text-[10px] font-mono text-outline leading-tight">TIER-3 ANALYST</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Dashboard Content -->
+<main class="flex-1 overflow-y-auto p-5 space-y-5">
+<!-- Top Row: 4 KPI Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant">Active Investigations</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">manage_search</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-headline font-bold text-on-surface tabular-nums">14</span>
+<span class="text-xs font-mono text-primary bg-primary-container/15 px-2 py-0.5 rounded-full border border-primary/30">+3 24h</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-error/40 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant">Critical Threats</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-headline font-bold text-error tabular-nums">7</span>
+<span class="text-xs font-mono text-on-error-container bg-error-container/40 px-2 py-0.5 rounded-full border border-error/40">3 Actively Exploited</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-tertiary/40 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant">Mean Time to Correlate</span>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 18px;">bolt</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-headline font-bold text-on-surface tabular-nums">42s</span>
+<span class="text-xs font-mono text-tertiary bg-tertiary-container/15 px-2 py-0.5 rounded-full border border-tertiary/30">-18%</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant">Avg Confidence Score</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">verified_user</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="text-2xl font-headline font-bold text-primary tabular-nums">94.6%</span>
+<span class="text-xs font-mono text-on-surface-variant">12,480 sources</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: 2-Column Analytics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Left Wide Card: Threat Telemetry & Investigation Volume (30D) -->
+<div class="lg:col-span-8 bg-surface-container border border-outline-variant/60 rounded-lg p-5 flex flex-col">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div>
+<h2 class="text-sm font-headline font-semibold text-on-surface">Threat Telemetry &amp; Investigation Volume (30D)</h2>
+<p class="text-xs text-on-surface-variant">Autonomous correlation throughput &amp; severity distribution</p>
+</div>
+<div class="flex items-center bg-surface-container-low border border-outline-variant/60 rounded p-0.5 text-xs font-mono">
+<button class="timeframe-btn px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface">24H</button>
+<button class="timeframe-btn px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface">7D</button>
+<button class="timeframe-btn px-2.5 py-1 rounded bg-primary-container/20 text-primary font-semibold border border-primary/30">30D</button>
+<button class="timeframe-btn px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface">90D</button>
+</div>
+</div>
+<!-- SVG Area-Line + Severity Bar Chart -->
+<div class="relative w-full h-56 mt-1">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 720 200">
+<defs>
+<lineargradient id="telemetryArea" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#06b6d4" stop-opacity="0.32"></stop>
+<stop offset="100%" stop-color="#06b6d4" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#3d494c" stroke-dasharray="3 3" stroke-opacity="0.35" x1="0" x2="720" y1="40" y2="40"></line>
+<line stroke="#3d494c" stroke-dasharray="3 3" stroke-opacity="0.35" x1="0" x2="720" y1="90" y2="90"></line>
+<line stroke="#3d494c" stroke-dasharray="3 3" stroke-opacity="0.35" x1="0" x2="720" y1="140" y2="140"></line>
+<line stroke="#3d494c" stroke-opacity="0.6" x1="0" x2="720" y1="185" y2="185"></line>
+<!-- Severity Bars (background) -->
+<g opacity="0.65">
+<rect fill="#0053db" height="35" rx="2" width="14" x="24" y="150"></rect>
+<rect fill="#0053db" height="47" rx="2" width="14" x="68" y="138"></rect>
+<rect fill="#0053db" height="40" rx="2" width="14" x="112" y="145"></rect>
+<rect fill="#93000a" height="65" rx="2" width="14" x="156" y="120"></rect>
+<rect fill="#0053db" height="53" rx="2" width="14" x="200" y="132"></rect>
+<rect fill="#93000a" height="75" rx="2" width="14" x="244" y="110"></rect>
+<rect fill="#0053db" height="57" rx="2" width="14" x="288" y="128"></rect>
+<rect fill="#0053db" height="43" rx="2" width="14" x="332" y="142"></rect>
+<rect fill="#93000a" height="89" rx="2" width="14" x="376" y="96"></rect>
+<rect fill="#0053db" height="60" rx="2" width="14" x="420" y="125"></rect>
+<rect fill="#0053db" height="67" rx="2" width="14" x="464" y="118"></rect>
+<rect fill="#93000a" height="83" rx="2" width="14" x="508" y="102"></rect>
+<rect fill="#0053db" height="55" rx="2" width="14" x="552" y="130"></rect>
+<rect fill="#0053db" height="70" rx="2" width="14" x="596" y="115"></rect>
+<rect fill="#93000a" height="93" rx="2" width="14" x="640" y="92"></rect>
+<rect fill="#0053db" height="77" rx="2" width="14" x="684" y="108"></rect>
+</g>
+<!-- Area + Line -->
+<path d="M 31 128 L 75 112 L 119 122 L 163 82 L 207 98 L 251 74 L 295 92 L 339 108 L 383 56 L 427 88 L 471 78 L 515 62 L 559 95 L 603 76 L 647 48 L 691 66 L 691 185 L 31 185 Z" fill="url(#telemetryArea)"></path>
+<path d="M 31 128 L 75 112 L 119 122 L 163 82 L 207 98 L 251 74 L 295 92 L 339 108 L 383 56 L 427 88 L 471 78 L 515 62 L 559 95 L 603 76 L 647 48 L 691 66" fill="none" stroke="#4cd7f6" stroke-width="2.2"></path>
+<!-- Highlight Nodes -->
+<circle cx="383" cy="56" fill="#0e131f" r="4" stroke="#4cd7f6" stroke-width="2"></circle>
+<circle cx="647" cy="48" fill="#0e131f" r="4" stroke="#ffb4ab" stroke-width="2"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-[11px] font-mono text-outline pt-2 border-t border-outline-variant/40">
+<span>MAR 01</span>
+<span>MAR 08</span>
+<span>MAR 15</span>
+<span>MAR 22</span>
+<span>TODAY</span>
+</div>
+</div>
+<!-- Right Card: Severity & Exploitation Distribution -->
+<div class="lg:col-span-4 bg-surface-container border border-outline-variant/60 rounded-lg p-5 flex flex-col justify-between">
+<div>
+<h2 class="text-sm font-headline font-semibold text-on-surface">Severity &amp; Exploitation Distribution</h2>
+<p class="text-xs text-on-surface-variant">Active threat posture &amp; CISA KEV split</p>
+</div>
+<div class="flex items-center justify-center my-4">
+<div class="relative w-36 h-36">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle cx="60" cy="60" fill="none" r="46" stroke="#252a36" stroke-width="14"></circle>
+<!-- Critical -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#ffb4ab" stroke-dasharray="68 289" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- High -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#06b6d4" stroke-dasharray="92 289" stroke-dashoffset="-70" stroke-width="14"></circle>
+<!-- Medium -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#b4c5ff" stroke-dasharray="78 289" stroke-dashoffset="-164" stroke-width="14"></circle>
+<!-- Low -->
+<circle cx="60" cy="60" fill="none" r="46" stroke="#2fd9f4" stroke-dasharray="45 289" stroke-dashoffset="-244" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-headline font-bold text-on-surface tabular-nums">142</span>
+<span class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Total IOCs</span>
+</div>
+</div>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-error"></span>Critical (CISA KEV)</span>
+<span class="font-mono text-on-surface tabular-nums">24% <span class="text-error">(34)</span></span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>High</span>
+<span class="font-mono text-on-surface tabular-nums">32% <span class="text-on-surface-variant">(45)</span></span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>Medium</span>
+<span class="font-mono text-on-surface tabular-nums">28% <span class="text-on-surface-variant">(40)</span></span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-2 text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>Low</span>
+<span class="font-mono text-on-surface tabular-nums">16% <span class="text-on-surface-variant">(23)</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Row: 2-Column -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Left Wide Card: Recent Investigations -->
+<div class="lg:col-span-8 bg-surface-container border border-outline-variant/60 rounded-lg overflow-hidden flex flex-col">
+<div class="px-5 py-3.5 border-b border-outline-variant/50 flex items-center justify-between">
+<div>
+<h2 class="text-sm font-headline font-semibold text-on-surface">Recent Investigations</h2>
+<p class="text-xs text-on-surface-variant">High-density autonomous triage queue</p>
+</div>
+<a class="text-xs font-medium text-primary hover:underline" href="#">View All Cases →</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-b border-outline-variant/50 text-[11px] font-label uppercase tracking-wider text-on-surface-variant">
+<th class="py-2.5 px-4">Case ID</th>
+<th class="py-2.5 px-4">Target IOC/CVE</th>
+<th class="py-2.5 px-4">Type</th>
+<th class="py-2.5 px-4">Severity</th>
+<th class="py-2.5 px-4">CVSS</th>
+<th class="py-2.5 px-4">Confidence %</th>
+<th class="py-2.5 px-4">Status</th>
+<th class="py-2.5 px-4 text-right">Updated</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 text-xs">
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 px-4 font-mono text-primary">CS-8841</td>
+<td class="py-2.5 px-4 font-mono font-semibold text-on-surface">CVE-2026-2184</td>
+<td class="py-2.5 px-4 text-on-surface-variant">CVE</td>
+<td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-error-container/50 text-on-error-container border border-error/40">Critical</span></td>
+<td class="py-2.5 px-4 font-mono text-error font-semibold tabular-nums">9.8</td>
+<td class="py-2.5 px-4 font-mono text-on-surface tabular-nums">98.4%</td>
+<td class="py-2.5 px-4 text-primary font-medium">Correlating</td>
+<td class="py-2.5 px-4 text-right font-mono text-on-surface-variant">2m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 px-4 font-mono text-primary">CS-8840</td>
+<td class="py-2.5 px-4 font-mono font-semibold text-on-surface">api-auth-cdn.net</td>
+<td class="py-2.5 px-4 text-on-surface-variant">Domain</td>
+<td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-secondary-container/40 text-on-secondary-container border border-secondary/40">High</span></td>
+<td class="py-2.5 px-4 font-mono text-on-surface font-semibold tabular-nums">8.4</td>
+<td class="py-2.5 px-4 font-mono text-on-surface tabular-nums">92.1%</td>
+<td class="py-2.5 px-4 text-tertiary font-medium">Verified</td>
+<td class="py-2.5 px-4 text-right font-mono text-on-surface-variant">11m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 px-4 font-mono text-primary">CS-8839</td>
+<td class="py-2.5 px-4 font-mono font-semibold text-on-surface">CVE-2026-1092</td>
+<td class="py-2.5 px-4 text-on-surface-variant">CVE</td>
+<td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-error-container/50 text-on-error-container border border-error/40">Critical</span></td>
+<td class="py-2.5 px-4 font-mono text-error font-semibold tabular-nums">9.1</td>
+<td class="py-2.5 px-4 font-mono text-on-surface tabular-nums">96.7%</td>
+<td class="py-2.5 px-4 text-error font-medium">Escalated</td>
+<td class="py-2.5 px-4 text-right font-mono text-on-surface-variant">28m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 px-4 font-mono text-primary">CS-8838</td>
+<td class="py-2.5 px-4 font-mono font-semibold text-on-surface">45.142.212.88</td>
+<td class="py-2.5 px-4 text-on-surface-variant">IPv4</td>
+<td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-primary-container/15 text-primary border border-primary/30">Medium</span></td>
+<td class="py-2.5 px-4 font-mono text-on-surface font-semibold tabular-nums">6.5</td>
+<td class="py-2.5 px-4 font-mono text-on-surface tabular-nums">88.5%</td>
+<td class="py-2.5 px-4 text-on-surface-variant font-medium">Monitoring</td>
+<td class="py-2.5 px-4 text-right font-mono text-on-surface-variant">1h ago</td>
+</tr>
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="py-2.5 px-4 font-mono text-primary">CS-8837</td>
+<td class="py-2.5 px-4 font-mono font-semibold text-on-surface">update-telemetry.org</td>
+<td class="py-2.5 px-4 text-on-surface-variant">Domain</td>
+<td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-tertiary-container/15 text-tertiary border border-tertiary/30">Low</span></td>
+<td class="py-2.5 px-4 font-mono text-on-surface-variant font-semibold tabular-nums">2.1</td>
+<td class="py-2.5 px-4 font-mono text-on-surface tabular-nums">95.0%</td>
+<td class="py-2.5 px-4 text-tertiary font-medium">Closed</td>
+<td class="py-2.5 px-4 text-right font-mono text-on-surface-variant">3h ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Card: Priority Intelligence Panels -->
+<div class="lg:col-span-4 bg-surface-container border border-outline-variant/60 rounded-lg p-5 flex flex-col gap-4">
+<div>
+<h2 class="text-sm font-headline font-semibold text-on-surface">Priority Intelligence Panels</h2>
+<p class="text-xs text-on-surface-variant">Active KEV alerts &amp; conflicting findings</p>
+</div>
+<!-- Active KEV Alert -->
+<div class="p-3.5 rounded-lg bg-error-container/20 border border-error/40 space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-semibold uppercase tracking-wider text-error flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                  Active CISA KEV Alert
+                </span>
+<span class="text-[10px] font-mono text-on-error-container">CVSS 9.8</span>
+</div>
+<p class="text-xs font-mono font-semibold text-on-surface">CVE-2026-2184 — Edge Gateway RCE</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Exploit PoC observed in 3 external telemetry feeds. 2 internal perimeter assets flagged.</p>
+</div>
+<!-- Conflicting Findings Summary -->
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/60 space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-label font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
+                  Conflicting Findings
+                </span>
+<span class="text-[10px] font-mono text-on-surface-variant">2 Sources</span>
+</div>
+<p class="text-xs font-mono font-semibold text-on-surface">api-auth-cdn.net</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Passive DNS indicates benign CDN rotation, while sandboxed payload telemetry flags C2 beacon pattern.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const collapseBtn = document.getElementById('collapseBtn');
+    const sidebarTexts = document.querySelectorAll('.sidebar-text');
+    let isCollapsed = false;
+
+    collapseBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      if (isCollapsed) {
+        sidebar.classList.remove('w-[248px]');
+        sidebar.classList.add('w-[72px]');
+        sidebarTexts.forEach(el => el.classList.add('hidden'));
+      } else {
+        sidebar.classList.remove('w-[72px]');
+        sidebar.classList.add('w-[248px]');
+        sidebarTexts.forEach(el => el.classList.remove('hidden'));
+      }
+    });
+
+    document.querySelectorAll('.timeframe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timeframe-btn').forEach(b => {
+          b.classList.remove('bg-primary-container/20', 'text-primary', 'font-semibold', 'border', 'border-primary/30');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container/20', 'text-primary', 'font-semibold', 'border', 'border-primary/30');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+  </script>
+</body></html>

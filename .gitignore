@@ -1,0 +1,10 @@
+node_modules/
+.env
+dist/
+backend/data/*.db*
+*.log
+*.tsbuildinfo
+.agent/
+cyberstential-video/
+
+

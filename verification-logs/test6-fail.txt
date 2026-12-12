@@ -1,0 +1,32 @@
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+extracting_intelligence nvd:completed dead:running
+completed nvd:completed dead:completed
+ERROR: null
+nvd completed found= false err= null
+dead completed found= false err= null
+SEVERITY: Unknown EXPLOIT: Unknown CONF: 0.1
+SUMMARY: CVE-2024-99999 (CVE-2024-99999) was researched on 2 source(s); 0 returned usable evidence. No source reported a severity rating. Exploitation status could not be established. Recommended priority: Undetermined.
+LIMITATIONS: ["NIST NVD (nonexistent CVE) was browsed successfully but contained no matching record.","Unreachable site was browsed successfully but contained no matching record."]
+FINDINGS: [["UNKNOWN","Exploitation status could not be established"],["UNKNOWN","NIST NVD (nonexistent CVE): no record found"],["UNKNOWN","Unreachable site: no record found"]]

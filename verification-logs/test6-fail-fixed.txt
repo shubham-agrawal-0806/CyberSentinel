@@ -1,0 +1,64 @@
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:running
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+navigating_sources nvd:running dead:failed
+completed nvd:completed dead:failed
+ERROR: null
+nvd completed found= false err= null
+dead failed found= undefined err= {"message":"TinyFish completed but extracted no readable content from this page (the site may be unreachable, blocked, or empty). Not treated as \"no record found\".","code":"UNREADABLE_PAGE"}
+SEVERITY: Unknown EXPLOIT: Unknown CONF: 0.1
+SUMMARY: CVE-2024-99999 (CVE-2024-99999) was researched on 2 source(s); 0 returned usable evidence and 1 could not be reached. No source reported a severity rating. Exploitation status could not be established. Recommended priority: Undetermined.
+LIMITATIONS: ["Unreachable site could not be researched (TinyFish completed but extracted no readable content from this page (the site may be unreachable, blocked, or empty). Not treated as \"no record found\".). Its intelligence is missing from this report.","NIST NVD (nonexistent CVE) was browsed successfully but contained no matching record."]
+FINDINGS: [["UNKNOWN","Exploitation status could not be established"],["UNKNOWN","NIST NVD (nonexistent CVE): no record found"]]

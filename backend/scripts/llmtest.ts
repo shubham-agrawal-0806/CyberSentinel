@@ -1,0 +1,13 @@
+import { loadInvestigation } from '../src/store.js';
+import { analyze } from '../src/analysis.js';
+const id = process.argv[2] ?? 'INV-D7195389';
+const inv = loadInvestigation(id)!;
+const t0 = Date.now();
+const a = await analyze(inv);
+console.log('seconds:', ((Date.now() - t0) / 1000).toFixed(1));
+console.log('generated_by:', JSON.stringify(a.generated_by));
+console.log('SUMMARY:', a.summary);
+console.log('IMPACT:', a.risk.business_impact);
+console.log('CONFLICTS:', a.conflicts.map((c) => c.field + ' -> ' + c.possible_explanation.slice(0, 160)));
+console.log('HYPOTHESES:', a.findings.filter((f) => f.verification === 'HYPOTHESIS').map((f) => f.title + ': ' + f.description.slice(0, 140)));
+console.log('AI RECS:', a.recommendations.filter((r) => r.origin === 'ai').map((r) => r.priority + ' ' + r.action.slice(0, 140)));

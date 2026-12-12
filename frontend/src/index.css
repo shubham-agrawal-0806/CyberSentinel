@@ -1,0 +1,70 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+/* Design tokens ported from design/stitch-exports/design-tokens.json (CyberSentinel AI SOC System). */
+@theme {
+  --color-bg: #060b16;
+  --color-bg2: #0a1120;
+  --color-card: #0f172a;
+  --color-lowest: #090e19;
+  --color-elevated: #162033;
+  --color-line: #1e293b;
+  --color-line2: #334155;
+  --color-accent: #4cd7f6;
+  --color-cyan: #06b6d4;
+  --color-accent2: #3b82f6;
+  --color-blue: #2563eb;
+  --color-critical: #ef4444;
+  --color-high: #f97316;
+  --color-medium: #f59e0b;
+  --color-low: #10b981;
+  --color-fg: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-dim: #64748b;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', sans-serif;
+  --font-label: 'IBM Plex Sans', 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+* { scrollbar-width: thin; scrollbar-color: #2a3a52 transparent; }
+@layer base {
+  a { color: var(--color-accent); }
+}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+
+/* 11px uppercase micro-label used for section headers and KPI captions */
+.micro { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Long URLs and evidence must never force horizontal scroll */
+.wrap-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+.cs-spin { animation: cs-spin 1s linear infinite; }
+@keyframes cs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.cs-pulse { animation: cs-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cs-spin, .cs-pulse { animation: none; } }
+
+/* Print / "Export PDF" view of a report */
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-card { background: #fff !important; border: 1px solid #ccc !important; color: #111 !important; break-inside: avoid; }
+  .print-card * { color: #111 !important; }
+  a { color: #0645ad !important; }
+  main { padding: 0 !important; margin: 0 !important; }
+}

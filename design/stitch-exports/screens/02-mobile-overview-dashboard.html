@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberSentinel AI — Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#b4c5ff",
+            "outline-variant": "#3d494c",
+            "on-primary-container": "#00424f",
+            "on-tertiary": "#00363e",
+            "on-tertiary-container": "#00434d",
+            "outline": "#869397",
+            "primary-container": "#06b6d4",
+            "on-error-container": "#ffdad6",
+            "primary-fixed": "#acedff",
+            "tertiary-fixed-dim": "#2fd9f4",
+            "tertiary": "#2fd9f4",
+            "error-container": "#93000a",
+            "on-surface-variant": "#bcc9cd",
+            "on-secondary": "#002a78",
+            "secondary-container": "#0053db",
+            "surface-variant": "#2f3541",
+            "surface-container": "#1a202b",
+            "on-surface": "#dee2f3",
+            "on-secondary-fixed": "#00174b",
+            "surface-container-high": "#252a36",
+            "surface-container-highest": "#2f3541",
+            "inverse-surface": "#dee2f3",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-low": "#161c27",
+            "tertiary-fixed": "#a2eeff",
+            "secondary-fixed": "#dbe1ff",
+            "primary": "#4cd7f6",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "surface-tint": "#4cd7f6",
+            "surface": "#0e131f",
+            "on-primary": "#003640",
+            "surface-bright": "#343946",
+            "inverse-primary": "#00687a",
+            "background": "#0e131f",
+            "tertiary-container": "#00b7cf",
+            "surface-dim": "#0e131f",
+            "on-tertiary-fixed": "#001f25",
+            "surface-container-lowest": "#090e19",
+            "on-tertiary-fixed-variant": "#004e5a",
+            "on-secondary-container": "#cdd7ff",
+            "on-background": "#dee2f3",
+            "inverse-on-surface": "#2b303d",
+            "on-secondary-fixed-variant": "#003ea8",
+            "on-primary-fixed-variant": "#004e5c",
+            "on-primary-fixed": "#001f26",
+            "primary-fixed-dim": "#4cd7f6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Space Grotesk"
+            ],
+            "display": [
+              "Space Grotesk"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans"
+            ],
+            "mono": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen pb-24 antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar (56px / h-14) -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low shadow-md shadow-surface-container-lowest/80">
+<div class="flex justify-between items-center w-full px-4 h-14">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-headline text-base font-bold tracking-tight text-on-surface dark:text-on-surface leading-none">Overview</h1>
+<span class="font-label text-[10px] tracking-wider text-primary uppercase mt-0.5">CyberSentinel AI</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Search IOCs" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+</button>
+<button aria-label="Critical Alerts" class="relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-error-container text-on-error-container text-[10px] font-mono font-semibold flex items-center justify-center border border-error/40 tabular-nums">4</span>
+</button>
+<button aria-label="Menu" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-4 pt-4 space-y-4 max-w-md mx-auto">
+<!-- 1. Full-width Quick-Launch Investigation Card -->
+<section class="bg-surface-container-low rounded-lg border border-outline-variant/40 p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label text-[11px] font-semibold tracking-widest uppercase text-on-surface-variant">Autonomous Triage</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-container/15 border border-primary/30 text-primary text-[10px] font-mono font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          ENGINE READY
+        </span>
+</div>
+<!-- Type Selector Pills -->
+<div class="flex items-center gap-1.5 mb-3 overflow-x-auto no-scrollbar" id="ioc-type-pills">
+<button class="ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-primary-container/20 text-primary border border-primary/50 transition-all" data-placeholder="e.g. CVE-2026-2184" data-type="CVE" type="button">CVE</button>
+<button class="ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all" data-placeholder="e.g. api-auth-cdn.net" data-type="Domain" type="button">Domain</button>
+<button class="ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all" data-placeholder="e.g. https://login-verify.io/auth" data-type="URL" type="button">URL</button>
+<button class="ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all" data-placeholder="e.g. SHA256 / MD5" data-type="Hash" type="button">Hash</button>
+</div>
+<!-- Input & 48px Touch-Friendly CTA -->
+<div class="space-y-2.5">
+<div class="relative">
+<input class="w-full h-11 pl-3.5 pr-10 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-sm font-mono text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="ioc-input" placeholder="e.g. CVE-2026-2184" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none" data-icon="radar">radar</span>
+</div>
+<button class="w-full h-12 rounded-lg bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container font-headline font-semibold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+          Investigate Threat
+        </button>
+</div>
+</section>
+<!-- 2. 2x2 Grid of Compact KPI Cards -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Active: 14 -->
+<div class="bg-surface-container-low rounded-lg border border-outline-variant/40 p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">Active</span>
+<span class="material-symbols-outlined text-base text-secondary" data-icon="monitoring">monitoring</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">14</span>
+<span class="text-[11px] font-mono text-on-surface-variant">cases</span>
+</div>
+</div>
+<!-- Critical: 7 -->
+<div class="bg-surface-container-low rounded-lg border border-error/35 p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-medium uppercase tracking-wider text-error">Critical</span>
+<span class="px-1.5 py-0.5 rounded-full bg-error-container/60 border border-error/40 text-on-error-container text-[10px] font-mono font-semibold">P1</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-error tabular-nums">7</span>
+<span class="text-[11px] font-mono text-error/80">+2 24h</span>
+</div>
+</div>
+<!-- MTTC: 42s -->
+<div class="bg-surface-container-low rounded-lg border border-outline-variant/40 p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">MTTC</span>
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/20 border border-tertiary/40 text-tertiary text-[10px] font-mono font-semibold">-18%</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-tertiary tabular-nums">42s</span>
+<span class="text-[11px] font-mono text-on-surface-variant">avg</span>
+</div>
+</div>
+<!-- Confidence: 94.6% -->
+<div class="bg-surface-container-low rounded-lg border border-primary/30 p-3.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">Confidence</span>
+<span class="material-symbols-outlined text-base text-primary" data-icon="verified">verified</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-primary tabular-nums">94.6%</span>
+</div>
+</div>
+</section>
+<!-- 3. Threat Activity (7D) Dark Mini Area Chart Card -->
+<section class="bg-surface-container-low rounded-lg border border-outline-variant/40 p-4">
+<div class="flex items-center justify-between mb-3">
+<div>
+<h2 class="font-headline text-sm font-bold text-on-surface">Threat Activity (7D)</h2>
+<p class="font-mono text-[11px] text-on-surface-variant tabular-nums">1,284 signals correlated</p>
+</div>
+<span class="font-mono text-xs text-primary font-semibold">+12.4%</span>
+</div>
+<!-- Electric Cyan Area/Line SVG Chart -->
+<div class="w-full h-24 mb-3">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 320 80">
+<defs>
+<lineargradient id="cyanAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#06b6d4" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle horizontal grid lines -->
+<line stroke="#3d494c" stroke-dasharray="3 3" stroke-opacity="0.3" stroke-width="1" x1="0" x2="320" y1="20" y2="20"></line>
+<line stroke="#3d494c" stroke-dasharray="3 3" stroke-opacity="0.3" stroke-width="1" x1="0" x2="320" y1="50" y2="50"></line>
+<!-- Area fill -->
+<path d="M0,62 C35,58 55,40 90,44 C125,48 145,22 180,26 C215,30 235,14 270,18 C295,21 308,10 320,12 L320,80 L0,80 Z" fill="url(#cyanAreaGrad)"></path>
+<!-- Line stroke -->
+<path d="M0,62 C35,58 55,40 90,44 C125,48 145,22 180,26 C215,30 235,14 270,18 C295,21 308,10 320,12" fill="none" stroke="#4cd7f6" stroke-linecap="round" stroke-width="2"></path>
+<!-- Active data point -->
+<circle cx="270" cy="18" fill="#0e131f" r="3.5" stroke="#4cd7f6" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- Severity Breakdown Pills -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/40 border border-error/40 text-error text-[11px] font-mono tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          Critical 7
+        </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary text-[11px] font-mono tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          High 19
+        </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container/15 border border-primary/40 text-primary text-[11px] font-mono tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Medium 34
+        </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary/40 text-tertiary text-[11px] font-mono tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          Low 62
+        </span>
+</div>
+</section>
+<!-- 4. Recent Investigations List with Collapsible Evidence Accordions -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-0.5">
+<h2 class="font-label text-[11px] font-semibold tracking-widest uppercase text-on-surface-variant">Recent Investigations</h2>
+<span class="font-mono text-[11px] text-primary">View all</span>
+</div>
+<!-- First Card (Expanded) -->
+<article class="bg-surface-container-low rounded-lg border border-outline-variant/50 overflow-hidden">
+<button class="w-full p-4 text-left flex items-start justify-between gap-3 hover:bg-surface-container transition-colors" onclick="toggleAccordion('inv-1', 'chev-1')" type="button">
+<div class="space-y-1.5 min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-error-container/60 border border-error/40 text-on-error-container text-[11px] font-mono font-semibold tabular-nums">Critical 9.8</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/50 text-on-surface-variant text-[10px] font-mono">2m ago</span>
+</div>
+<h3 class="font-headline text-sm font-bold text-on-surface leading-snug">CVE-2026-2184 • PAN-OS Auth Bypass</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-xl shrink-0 transition-transform duration-200 rotate-180" data-icon="expand_more" id="chev-1">expand_more</span>
+</button>
+<!-- Expanded Evidence Body -->
+<div class="px-4 pb-4 pt-1 border-t border-outline-variant/30 space-y-3" id="inv-1">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-error-container/30 border border-error/35 text-error text-[11px] font-mono font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="gpp_maybe">gpp_maybe</span>
+              CISA KEV: ACTIVE EXPLOIT
+            </span>
+<span class="font-mono text-[11px] text-on-surface-variant">3 correlated sources</span>
+</div>
+<!-- Confidence Progress Bar -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-label text-on-surface-variant">AI Attribution Confidence</span>
+<span class="font-mono font-semibold text-primary tabular-nums">96%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 96%"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Second Card (Collapsed) -->
+<article class="bg-surface-container-low rounded-lg border border-outline-variant/40 overflow-hidden">
+<button class="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-surface-container transition-colors" onclick="toggleAccordion('inv-2', 'chev-2')" type="button">
+<div class="space-y-1.5 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary text-[11px] font-mono font-semibold tabular-nums">High 8.4</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/50 text-on-surface-variant text-[10px] font-mono">14m ago</span>
+</div>
+<h3 class="font-mono text-sm font-semibold text-on-surface truncate">api-auth-cdn.net</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-xl shrink-0 transition-transform duration-200" data-icon="chevron_right" id="chev-2">chevron_right</span>
+</button>
+<div class="hidden px-4 pb-4 pt-2 border-t border-outline-variant/30 space-y-2.5" id="inv-2">
+<p class="text-xs text-on-surface-variant">Newly registered domain mimicking enterprise SSO infrastructure. Linked to 2 phishing campaigns.</p>
+<div class="flex items-center justify-between text-xs">
+<span class="font-label text-on-surface-variant">Confidence</span>
+<span class="font-mono font-semibold text-primary tabular-nums">88%</span>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (64px / h-16) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 h-16 bg-surface-container dark:bg-surface-container shadow-[0_-4px_20px_rgba(0,0,0,0.45)]">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-lg px-2 py-1 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label text-xs font-medium mt-0.5">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="manage_search">manage_search</span>
+<span class="font-label text-xs font-medium mt-0.5">Investigate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="fact_check">fact_check</span>
+<span class="font-label text-xs font-medium mt-0.5">Results</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="hub">hub</span>
+<span class="font-label text-xs font-medium mt-0.5">Correlate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-2 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-lg active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span class="font-label text-xs font-medium mt-0.5">Reports</span>
+</a>
+</nav>
+<script>
+    // IOC Type Pill Selector
+    const pills = document.querySelectorAll('.ioc-pill');
+    const iocInput = document.getElementById('ioc-input');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.className = 'ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all';
+        });
+        pill.className = 'ioc-pill px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-primary-container/20 text-primary border border-primary/50 transition-all';
+        iocInput.placeholder = pill.getAttribute('data-placeholder');
+      });
+    });
+
+    // Evidence Accordion Toggle
+    function toggleAccordion(contentId, chevronId) {
+      const content = document.getElementById(contentId);
+      const chevron = document.getElementById(chevronId);
+      const isHidden = content.classList.contains('hidden');
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        chevron.classList.add('rotate-90');
+      } else {
+        content.classList.add('hidden');
+        chevron.classList.remove('rotate-90');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+  </script>
+</body></html>

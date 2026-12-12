@@ -1,0 +1,174 @@
+{
+  "name": "CyberSentinel AI SOC System",
+  "stitchProjectId": "5872381452690436997",
+  "stitchProjectTitle": "the build a thon",
+  "stitchDesignSystemAsset": "assets/4896877519225660822",
+  "colorMode": "DARK",
+  "colors": {
+    "canvas": {
+      "deepNavy": "#060B16",
+      "surface": "#0e131f",
+      "surfaceDim": "#0e131f",
+      "surfaceContainerLowest": "#090e19",
+      "surfaceContainerLow": "#161c27",
+      "surfaceContainer": "#1a202b",
+      "surfaceContainerHigh": "#252a36",
+      "surfaceContainerHighest": "#2f3541",
+      "surfaceBright": "#343946",
+      "darkSlateCard": "#0F172A",
+      "elevatedHover": "#162033"
+    },
+    "borders": {
+      "subtle": "#1E293B",
+      "outlineVariant": "#3d494c",
+      "outline": "#869397",
+      "activeCyan": "rgba(6, 182, 212, 0.35)"
+    },
+    "brandAndInteractive": {
+      "electricCyan": "#06B6D4",
+      "primary": "#4cd7f6",
+      "primaryContainer": "#06b6d4",
+      "tertiary": "#2fd9f4",
+      "tertiaryContainer": "#00b7cf",
+      "interactiveBlue": "#2563EB",
+      "secondary": "#b4c5ff",
+      "secondaryContainer": "#0053db",
+      "onPrimary": "#003640",
+      "onPrimaryContainer": "#00424f",
+      "onSecondaryContainer": "#cdd7ff"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "onSurface": "#dee2f3",
+      "onSurfaceVariant": "#bcc9cd",
+      "secondary": "#94A3B8",
+      "muted": "#64748B"
+    },
+    "severity": {
+      "critical": {
+        "fg": "#EF4444",
+        "error": "#ffb4ab",
+        "errorContainer": "#93000a",
+        "onErrorContainer": "#ffdad6",
+        "bg": "rgba(239, 68, 68, 0.14)",
+        "border": "rgba(239, 68, 68, 0.35)"
+      },
+      "high": {
+        "fg": "#F97316",
+        "bg": "rgba(249, 115, 22, 0.14)",
+        "border": "rgba(249, 115, 22, 0.35)"
+      },
+      "medium": {
+        "fg": "#F59E0B",
+        "bg": "rgba(245, 158, 11, 0.14)",
+        "border": "rgba(245, 158, 11, 0.35)"
+      },
+      "lowOrVerified": {
+        "fg": "#10B981",
+        "bg": "rgba(16, 185, 129, 0.14)",
+        "border": "rgba(16, 185, 129, 0.35)"
+      }
+    }
+  },
+  "typography": {
+    "headline": "Space Grotesk",
+    "body": "Inter",
+    "label": "IBM Plex Sans",
+    "mono": "JetBrains Mono",
+    "numericStyle": "tabular-nums"
+  },
+  "radii": {
+    "default": "0.25rem",
+    "buttonAndInput": "0.375rem",
+    "card": "0.5rem",
+    "panelXl": "0.75rem",
+    "pill": "9999px"
+  },
+  "layout": {
+    "desktop": {
+      "sidebarExpandedWidth": "248px",
+      "sidebarCollapsedWidth": "64px",
+      "topBarHeight": "60px"
+    },
+    "mobile": {
+      "headerHeight": "56px",
+      "bottomNavHeight": "64px",
+      "minTouchTarget": "44px",
+      "primaryCtaHeight": "48px"
+    }
+  },
+  "screens": [
+    {
+      "index": 1,
+      "id": "9c7780d9618542ef96be625093eb522c",
+      "title": "CyberSentinel AI — Desktop Overview Dashboard",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2048 },
+      "html": "screens/01-desktop-overview-dashboard.html",
+      "screenshot": "screenshots/01-desktop-overview-dashboard.png"
+    },
+    {
+      "index": 2,
+      "id": "d264ac14031f461480b9f0ff31da5e9b",
+      "title": "CyberSentinel AI — Mobile Overview Dashboard",
+      "deviceType": "MOBILE",
+      "viewport": { "width": 780, "height": 2378 },
+      "html": "screens/02-mobile-overview-dashboard.html",
+      "screenshot": "screenshots/02-mobile-overview-dashboard.png"
+    },
+    {
+      "index": 3,
+      "id": "6493b40b3efe4f848102754f3264db78",
+      "title": "CyberSentinel AI — New Threat Investigation",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2048 },
+      "html": "screens/03-new-threat-investigation.html",
+      "screenshot": "screenshots/03-new-threat-investigation.png"
+    },
+    {
+      "index": 4,
+      "id": "f170f2fcdb37460c908476081487a6b6",
+      "title": "CyberSentinel AI — Investigation in Progress",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2048 },
+      "html": "screens/04-investigation-in-progress.html",
+      "screenshot": "screenshots/04-investigation-in-progress.png"
+    },
+    {
+      "index": 5,
+      "id": "9bfde00110a5461e922cc451aff575b2",
+      "title": "CyberSentinel AI — Investigation Results",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2300 },
+      "html": "screens/05-investigation-results.html",
+      "screenshot": "screenshots/05-investigation-results.png"
+    },
+    {
+      "index": 6,
+      "id": "bc33db6bc6d747f2b53a7550d2179691",
+      "title": "CyberSentinel AI — Evidence Correlation",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2234 },
+      "html": "screens/06-evidence-correlation.html",
+      "screenshot": "screenshots/06-evidence-correlation.png"
+    },
+    {
+      "index": 7,
+      "id": "19e20a263f45476e907edc75ffaa3501",
+      "title": "CyberSentinel AI — Threat Risk Assessment",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2622 },
+      "html": "screens/07-threat-risk-assessment.html",
+      "screenshot": "screenshots/07-threat-risk-assessment.png"
+    },
+    {
+      "index": 8,
+      "id": "24091aae94f348dc8a8278c151b871db",
+      "title": "CyberSentinel AI — Intelligence Report",
+      "deviceType": "DESKTOP",
+      "viewport": { "width": 2560, "height": 2048 },
+      "html": "screens/08-intelligence-report.html",
+      "screenshot": "screenshots/08-intelligence-report.png"
+    }
+  ]
+}
